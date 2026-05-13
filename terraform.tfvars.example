@@ -1,0 +1,26 @@
+prefix = "devtools"
+region = "ng-abuja-1"
+
+# Env Variables — these become sensitive secrets in the project's vault.
+# Set value = null to let the backend generate a deterministic 43-char
+# token (useful for things like JWT_SECRET where you don't care about the
+# value, only that it exists and stays stable).
+env_vars = {
+  DATABASE_URL = "postgres://user:pass@db.internal:5432/app"
+  REDIS_URL    = "redis://cache.internal:6379/0"
+  JWT_SECRET   = null
+  LOG_LEVEL    = "info"
+  APP_ENV      = "production"
+  # Add your own:
+  # STRIPE_API_KEY = "sk_live_..."
+  # OPENAI_API_KEY = "sk-..."
+}
+
+# Optional pretty descriptions (shown in the console env-var page)
+env_var_descriptions = {
+  DATABASE_URL  = "Primary application database connection string"
+  REDIS_URL     = "Cache + rate-limit backend"
+  JWT_SECRET    = "Signing key for app-issued JWTs"
+  LOG_LEVEL     = "Verbosity for the workload logger"
+  APP_ENV       = "Environment marker"
+}
