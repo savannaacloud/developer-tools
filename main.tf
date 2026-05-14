@@ -17,12 +17,15 @@ locals {
 #   terraform output -json env_var_values | jq -r '.DATABASE_URL'
 
 resource "sws_vault_secret" "env" {
-  for_each = var.env_vars
+  # Keys are env-var names (DATABASE_URL etc) — not sensitive even though
+  # the VALUES are. Use nonsensitive(toset(keys(...))) so terraform lets
+  # us iterate while preserving sensitivity of each value at lookup.
+  for_each = nonsensitive(toset(keys(var.env_vars)))
 
   name = "${local.prefix}-env-${each.key}"
   config = jsonencode({
     description   = lookup(var.env_var_descriptions, each.key, "Application env var ${each.key}")
-    value         = each.value             # null → backend auto-generates deterministically
+    value         = var.env_vars[each.key]  # null → backend auto-generates deterministically
     rotation_days = 0
     tags          = {
       kind  = "env-var"
